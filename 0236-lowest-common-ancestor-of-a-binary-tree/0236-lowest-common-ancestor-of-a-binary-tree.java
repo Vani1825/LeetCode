@@ -9,11 +9,11 @@
  */
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        if(root==null || root==p||root==q)return root;
+        if(root==null || root.val==p.val || root.val==q.val)return root;
         TreeNode lc=lowestCommonAncestor(root.left,p,q);
-        TreeNode rc=lowestCommonAncestor(root.right,p,q);
-        if(lc!=null && rc!=null)return root;
+        TreeNode rh=lowestCommonAncestor(root.right,p,q);
+        if(lc!=null && rh!=null)return root;
         if(lc!=null)return lc;
-        return rc; 
+        return rh;
     }
 }
