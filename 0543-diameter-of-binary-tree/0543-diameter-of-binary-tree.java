@@ -14,16 +14,16 @@
  * }
  */
 class Solution {
-    int height(TreeNode root){
+    int d=0;
+    public int depth(TreeNode root){
         if(root==null)return 0;
-        return 1+Math.max(height(root.left),height(root.right));
+        int hleft=depth(root.left);
+        int hright=depth(root.right);
+        d=Math.max(d,hleft+hright);
+        return 1+Math.max(hleft,hright);
     }
     public int diameterOfBinaryTree(TreeNode root) {
-        if(root==null)return 0;
-        int lefth=height(root.left);
-        int righth=height(root.right);
-        int leftd=diameterOfBinaryTree(root.left);
-        int rightd=diameterOfBinaryTree(root.right);
-        return Math.max(lefth+righth,  Math.max(leftd, rightd));
+       depth(root);
+        return d;
     }
 }
